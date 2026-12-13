@@ -41,7 +41,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const inlineSongBtn = document.getElementById('inlineSongBtn');
   const inlineSongIcon = document.getElementById('inlineSongIcon');
   let isPlaying = false;
-  let userPaused = false;
 
   function syncMusicUI(playing) {
     isPlaying = playing;
@@ -55,7 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
     bgAudio
       .play()
       .then(() => {
-        userPaused = false;
         syncMusicUI(true);
       })
       .catch(() => {
@@ -66,7 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function pauseMusic() {
     if (!bgAudio) return;
     bgAudio.pause();
-    userPaused = true;
     syncMusicUI(false);
   }
 
@@ -81,16 +78,40 @@ document.addEventListener('DOMContentLoaded', () => {
   if (musicToggle) musicToggle.addEventListener('click', toggleMusic);
   if (inlineSongBtn) inlineSongBtn.addEventListener('click', toggleMusic);
 
-  // Intento automático al abrir y respaldo en el primer toque si el navegador bloqueó autoplay
-  playMusic();
-  const unlockAudioOnce = (e) => {
-    if (e.target.closest('#musicToggle, #inlineSongBtn')) return;
-    if (!isPlaying && !userPaused) {
-      playMusic();
+  // 1C. ANIMACIÓN DEL SOBRE 3D AL INICIO Y ARRANQUE AUTOMÁTICO DE CANCIÓN
+  const envelopeIntro = document.getElementById('envelopeIntro');
+  const envelopeBox = document.getElementById('envelopeBox');
+  let envelopeOpened = false;
+
+  function openEnvelopeAndStartMusic() {
+    if (envelopeOpened) return;
+    envelopeOpened = true;
+
+    // El clic en el sobre desbloquea el audio en iOS/Android/Safari automáticamente
+    playMusic();
+
+    if (envelopeBox) {
+      envelopeBox.classList.remove('new');
+      envelopeBox.classList.add('open');
     }
-    document.removeEventListener('pointerdown', unlockAudioOnce);
-  };
-  document.addEventListener('pointerdown', unlockAudioOnce);
+
+    setTimeout(() => {
+      if (envelopeIntro) envelopeIntro.classList.add('is-done');
+      document.body.classList.remove('intro-locked');
+    }, 3150);
+  }
+
+  if (envelopeBox) {
+    envelopeBox.addEventListener('click', openEnvelopeAndStartMusic);
+    envelopeBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelopeAndStartMusic();
+      }
+    });
+  } else {
+    document.body.classList.remove('intro-locked');
+  }
 
   // 2. REVEAL SUAVE AL HACER SCROLL
   const reveals = document.querySelectorAll('.reveal');

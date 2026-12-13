@@ -23,7 +23,39 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="intro-locked">
+  <!-- Pantalla inicial: Sobre 3D animado (basado en animation-open-envelope) -->
+  <div class="envelope-intro" id="envelopeIntro" aria-label="Invitación cerrada, toca para abrir">
+    <div class="envelope new" id="envelopeBox" role="button" tabindex="0" aria-label="Abrir sobre de invitación">
+      <div class="front">
+        <div class="stamp" aria-hidden="true">
+          <span>23·01</span>
+        </div>
+        <div class="mailme">
+          <p class="env-kicker">Nuestra Boda</p>
+          <p class="env-names">Anahí &amp; Heriberto</p>
+          <p class="env-cta">Toca para abrir</p>
+        </div>
+      </div>
+
+      <div class="back">
+        <div class="letter">
+          <p class="env-letter-top">Nos Casamos</p>
+          <p class="env-letter-names">Anahí &amp; Heriberto</p>
+          <div class="env-letter-line"></div>
+          <p class="env-letter-date">23 · ENERO · 2027</p>
+          <p class="env-letter-place">La Cruz, Chihuahua</p>
+        </div>
+        <div class="flap left-flap"></div>
+        <div class="flap right-flap"></div>
+        <div class="flap bottom-flap"></div>
+        <div class="flap top-flap">
+          <img src="img/seal-ah.png" alt="" class="flap-seal" aria-hidden="true">
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Reproductor de audio continuo: Regalo de Dios (Julión Álvarez) -->
   <audio id="bgAudio" loop preload="auto">
     <source src="audio/regalo-de-dios.mp3" type="audio/mpeg">
