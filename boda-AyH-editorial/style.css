@@ -267,10 +267,10 @@ body.intro-locked {
 
 .flap-seal {
   position: absolute;
-  width: calc(74px * var(--s));
-  height: calc(74px * var(--s));
+  width: calc(96px * var(--s));
+  height: calc(96px * var(--s));
   left: 50%;
-  top: calc(176px * var(--s));
+  top: calc(184px * var(--s));
   transform: translateX(-50%);
   z-index: 6;
   object-fit: contain;
