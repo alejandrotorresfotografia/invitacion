@@ -24,6 +24,20 @@
 </head>
 
 <body>
+  <!-- Reproductor de audio continuo: Regalo de Dios (Julión Álvarez) -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="audio/regalo-de-dios.mp3" type="audio/mpeg">
+  </audio>
+
+  <button type="button" class="music-fab" id="musicToggle" aria-label="Reproducir o pausar música" title="Escuchar nuestra canción">
+    <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+    </svg>
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+  </button>
+
   <main class="editorial-canvas">
 
     <!-- =====================================================================
@@ -93,6 +107,16 @@
         <span class="group-role">Y de nuestros padrinos de velación:</span>
         <p>Jorge Armendáriz &amp; Karen Pérez</p>
       </div>
+
+      <div class="song-player-box">
+        <button type="button" class="song-pill-btn" id="inlineSongBtn">
+          <span class="song-pill-icon" id="inlineSongIcon" aria-hidden="true">▶</span>
+          <span class="song-pill-copy">
+            <small>Escucha aquí nuestra canción</small>
+            <strong>Regalo de Dios · Julión Álvarez</strong>
+          </span>
+        </button>
+      </div>
     </section>
 
     <!-- =====================================================================
@@ -137,7 +161,7 @@
               <span>Seg</span>
             </div>
           </div>
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Anah%C3%AD+%26+Heriberto&dates=20270124T000000Z/20270124T080000Z&details=Ceremonia+Religiosa+6:00+p.m.+en+Parroquia+de+Nuestra+Se%C3%B1ora+del+Refugio.+Recepci%C3%B3n+9:00+p.m.+en+Sal%C3%B3n+de+Usos+M%C3%BAltiples+La+Cruz.&location=Parroquia+de+Nuestra+Se%C3%B1ora+del+Refugio"
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Anah%C3%AD+%26+Heriberto&dates=20270124T000000Z/20270124T080000Z&details=Ceremonia+Religiosa+6:00+p.m.+en+Parroquia+de+Nuestra+Se%C3%B1ora+del+Refugio%2C+La+Cruz%2C+Chihuahua.+Recepci%C3%B3n+9:00+p.m.+en+Sal%C3%B3n+de+Usos+M%C3%BAltiples+La+Cruz.&location=La+Cruz%2C+Chihuahua"
             target="_blank" rel="noopener noreferrer" class="outline-btn outline-btn-light">
             AGENDAR FECHA
           </a>
@@ -163,6 +187,7 @@
             <p class="itinerary-desc">
               Allí nos daremos el “Sí, acepto”.<br>
               <strong>Parroquia de Nuestra Señora del Refugio</strong>
+              <span class="itinerary-city">La Cruz, Chihuahua</span>
             </p>
             <a href="https://maps.app.goo.gl/FW7STFiYL9KG8oTR9?g_st=ic" target="_blank" rel="noopener noreferrer"
               class="outline-btn outline-btn-light">
@@ -178,6 +203,7 @@
             <p class="itinerary-desc">
               Posteriormente te esperamos para celebrar con nosotros en:<br>
               <strong>Salón de Usos Múltiples La Cruz</strong>
+              <span class="itinerary-city">La Cruz, Chihuahua</span>
             </p>
             <a href="https://maps.app.goo.gl/oU5F4p3X6Tn7DFu2A?g_st=ic" target="_blank" rel="noopener noreferrer"
               class="outline-btn outline-btn-light">
@@ -204,20 +230,44 @@
         <img src="img/dresscode.png" alt="Ilustración de código de vestimenta Formal Vaquero y Formal" loading="lazy">
       </div>
 
-      <p class="no-usar-label">no usar:</p>
+      <div class="prohibited-badge">✕ &nbsp;Colores prohibidos · No usar</div>
       <p class="no-usar-text">
-        En esta ocasión el color blanco, beige, vino, rojo y tonos que se asemejen quedan reservados para la novia y la celebración:
+        En esta ocasión los tonos <strong>vino, rojo, blanco, beige</strong> y colores similares quedan estrictamente reservados para la novia y la celebración:
       </p>
 
-      <div class="editorial-swatches" role="list" aria-label="Colores reservados">
-        <span class="ed-swatch" title="Vino" style="background-color: rgb(145, 3, 35);"></span>
-        <span class="ed-swatch" title="Carmesí" style="background-color: rgb(206, 32, 41);"></span>
-        <span class="ed-swatch" title="Guinda" style="background-color: rgb(95, 28, 57);"></span>
-        <span class="ed-swatch" title="Rojo" style="background-color: rgb(255, 1, 0);"></span>
-        <span class="ed-swatch" title="Blanco" style="background-color: rgb(247, 236, 234);"></span>
-        <span class="ed-swatch" title="Hielo" style="background-color: rgb(217, 234, 242);"></span>
-        <span class="ed-swatch" title="Beige" style="background-color: rgb(213, 212, 194);"></span>
-        <span class="ed-swatch" title="Crema" style="background-color: rgb(242, 228, 191);"></span>
+      <div class="editorial-swatches" role="list" aria-label="Colores prohibidos en vestimenta">
+        <div class="ed-swatch-item" role="listitem">
+          <span class="ed-swatch" style="background-color: rgb(145, 3, 35);"></span>
+          <span class="ed-swatch-name">Vino</span>
+        </div>
+        <div class="ed-swatch-item" role="listitem">
+          <span class="ed-swatch" style="background-color: rgb(206, 32, 41);"></span>
+          <span class="ed-swatch-name">Carmesí</span>
+        </div>
+        <div class="ed-swatch-item" role="listitem">
+          <span class="ed-swatch" style="background-color: rgb(95, 28, 57);"></span>
+          <span class="ed-swatch-name">Guinda</span>
+        </div>
+        <div class="ed-swatch-item" role="listitem">
+          <span class="ed-swatch" style="background-color: rgb(255, 1, 0);"></span>
+          <span class="ed-swatch-name">Rojo</span>
+        </div>
+        <div class="ed-swatch-item" role="listitem">
+          <span class="ed-swatch" style="background-color: rgb(247, 236, 234);"></span>
+          <span class="ed-swatch-name">Blanco</span>
+        </div>
+        <div class="ed-swatch-item" role="listitem">
+          <span class="ed-swatch" style="background-color: rgb(217, 234, 242);"></span>
+          <span class="ed-swatch-name">Hielo</span>
+        </div>
+        <div class="ed-swatch-item" role="listitem">
+          <span class="ed-swatch" style="background-color: rgb(213, 212, 194);"></span>
+          <span class="ed-swatch-name">Beige</span>
+        </div>
+        <div class="ed-swatch-item" role="listitem">
+          <span class="ed-swatch" style="background-color: rgb(242, 228, 191);"></span>
+          <span class="ed-swatch-name">Crema</span>
+        </div>
       </div>
     </section>
 

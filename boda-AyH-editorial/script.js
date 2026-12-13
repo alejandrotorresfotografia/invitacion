@@ -35,6 +35,63 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
+  // 1B. REPRODUCTOR DE MÚSICA CONTINUO (REGALO DE DIOS - JULIÓN ÁLVAREZ)
+  const bgAudio = document.getElementById('bgAudio');
+  const musicToggle = document.getElementById('musicToggle');
+  const inlineSongBtn = document.getElementById('inlineSongBtn');
+  const inlineSongIcon = document.getElementById('inlineSongIcon');
+  let isPlaying = false;
+  let userPaused = false;
+
+  function syncMusicUI(playing) {
+    isPlaying = playing;
+    if (musicToggle) musicToggle.classList.toggle('playing', playing);
+    if (inlineSongBtn) inlineSongBtn.classList.toggle('playing', playing);
+    if (inlineSongIcon) inlineSongIcon.textContent = playing ? '❚❚' : '▶';
+  }
+
+  function playMusic() {
+    if (!bgAudio) return;
+    bgAudio
+      .play()
+      .then(() => {
+        userPaused = false;
+        syncMusicUI(true);
+      })
+      .catch(() => {
+        // Navegadores móviles requieren interacción explícita del usuario
+      });
+  }
+
+  function pauseMusic() {
+    if (!bgAudio) return;
+    bgAudio.pause();
+    userPaused = true;
+    syncMusicUI(false);
+  }
+
+  function toggleMusic() {
+    if (isPlaying) {
+      pauseMusic();
+    } else {
+      playMusic();
+    }
+  }
+
+  if (musicToggle) musicToggle.addEventListener('click', toggleMusic);
+  if (inlineSongBtn) inlineSongBtn.addEventListener('click', toggleMusic);
+
+  // Intento automático al abrir y respaldo en el primer toque si el navegador bloqueó autoplay
+  playMusic();
+  const unlockAudioOnce = (e) => {
+    if (e.target.closest('#musicToggle, #inlineSongBtn')) return;
+    if (!isPlaying && !userPaused) {
+      playMusic();
+    }
+    document.removeEventListener('pointerdown', unlockAudioOnce);
+  };
+  document.addEventListener('pointerdown', unlockAudioOnce);
+
   // 2. REVEAL SUAVE AL HACER SCROLL
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(
