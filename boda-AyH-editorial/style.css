@@ -1,0 +1,934 @@
+/* ==========================================================================
+   Invitación Editorial — Anahí & Heriberto (Basada en Ejemplo #2)
+   Paleta: Papel Crema (#f0e8dd), Tinta Negra/Espresso (#181412) & Arena
+   ========================================================================== */
+
+:root {
+  --paper: #f0e8dd;
+  --paper-light: #f6f0e8;
+  --paper-taupe: #e5dacb;
+  --ink: #171412;
+  --muted: #5d534b;
+  --hairline: rgba(23, 20, 18, 0.22);
+  --espresso: #1c1714;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #161311;
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Lienzo móvil editorial (igual al ancho de columna del diseño #2) */
+.editorial-canvas {
+  max-width: 520px;
+  margin: 0 auto;
+  background-color: var(--paper);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   1. HERO FULL-BLEED FUNDIDO AL PAPEL CREMA
+   ========================================================================== */
+.editorial-hero {
+  background-color: var(--paper);
+}
+
+.hero-media {
+  position: relative;
+  height: 76vh;
+  min-height: 480px;
+  max-height: 690px;
+  overflow: hidden;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(240, 232, 221, 0) 48%,
+    rgba(240, 232, 221, 0.65) 78%,
+    var(--paper) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  margin-top: -78px;
+  padding: 0 28px 46px;
+  text-align: center;
+  z-index: 2;
+}
+
+.hero-invite-line {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.hero-invite-line em {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.hero-script {
+  font-family: var(--font-script);
+  font-size: 3.15rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+.hero-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: 20px 6px;
+  text-align: left;
+}
+
+.hero-names-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.name-line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 5.2vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--ink);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.name-amp {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  color: var(--muted);
+  line-height: 0.9;
+  margin: 2px 0;
+}
+
+.surnames-line {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.hero-date-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-left: 1px solid var(--hairline);
+  padding-left: 20px;
+  min-width: 82px;
+}
+
+.date-num {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.date-weekday {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.34em;
+  text-transform: lowercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   2. BANDAS SOBRE PAPEL CREMA & TAUPE (SIN CAJAS REDONDEADAS)
+   ========================================================================== */
+.cream-band {
+  background-color: var(--paper);
+  padding: 54px 28px;
+  text-align: center;
+}
+
+.taupe-band {
+  background-color: var(--paper-taupe);
+  padding: 54px 28px;
+  text-align: center;
+}
+
+.editorial-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.38rem;
+  font-weight: 400;
+  color: var(--ink);
+  max-width: 380px;
+  margin: 0 auto 28px;
+  line-height: 1.45;
+}
+
+.hairline {
+  width: 64px;
+  height: 1px;
+  background-color: var(--hairline);
+  margin: 0 auto 28px;
+}
+
+.band-kicker {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.names-columns {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.group-role {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.names-group p,
+.padrinos-block p {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.38;
+}
+
+.names-ampersand {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--muted);
+}
+
+.padrinos-block {
+  padding-top: 22px;
+  border-top: 1px solid var(--hairline);
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   3 & 4. BANDAS FOTOGRÁFICAS FULL-BLEED (SAVE THE DATE & ITINERARIO)
+   ========================================================================== */
+.photo-band {
+  position: relative;
+  min-height: 580px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.photo-band-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.photo-band-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 13, 11, 0.58) 0%,
+    rgba(16, 13, 11, 0.25) 45%,
+    rgba(16, 13, 11, 0.78) 100%
+  );
+}
+
+.photo-band-overlay-dark {
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 13, 11, 0.74) 0%,
+    rgba(16, 13, 11, 0.58) 50%,
+    rgba(16, 13, 11, 0.86) 100%
+  );
+}
+
+.photo-band-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 44px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.split-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.split-pipe {
+  opacity: 0.6;
+}
+
+.save-center {
+  margin: 64px 0;
+}
+
+.save-tracked {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 5vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: 0.38em;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.save-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.countdown-strip {
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.countdown-eyebrow {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 2.15rem;
+  color: #ffffff;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.countdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cd-unit strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.cd-unit span {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.cd-sep {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  opacity: 0.65;
+  margin-top: -12px;
+}
+
+/* Itinerario */
+.itinerary-band {
+  min-height: 620px;
+}
+
+.itinerary-title {
+  font-family: var(--font-script);
+  font-size: 3.1rem;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.itinerary-sub {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 34px;
+}
+
+.itinerary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.itinerary-hour {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+}
+
+.itinerary-event {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.itinerary-desc {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 16px;
+}
+
+.itinerary-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.38);
+  margin: 0 auto;
+}
+
+/* Botones rectangulares minimalistas (estilo exacto del ejemplo #2) */
+.outline-btn {
+  display: inline-block;
+  padding: 11px 28px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.outline-btn-light {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.outline-btn-light:hover {
+  background-color: #ffffff;
+  color: var(--ink);
+}
+
+.outline-btn-dark {
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.outline-btn-dark:hover {
+  background-color: var(--ink);
+  color: var(--paper-light);
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   5. CÓDIGO DE VESTIMENTA DIRECTO EN PAPEL CREMA
+   ========================================================================== */
+.tracked-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 4.2vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 18px;
+  word-spacing: 0.12em;
+}
+
+.dress-styles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.dress-styles strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dress-figure-wrap {
+  max-width: 340px;
+  margin: 0 auto 24px;
+}
+
+.dress-figure-wrap img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.no-usar-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.no-usar-text {
+  font-size: 0.84rem;
+  color: var(--muted);
+  max-width: 370px;
+  margin: 0 auto 18px;
+}
+
+.editorial-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.ed-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(23, 20, 18, 0.2);
+}
+
+/* ==========================================================================
+   6. SUGERENCIA DE REGALO (ESTILO EDITORIAL CONTABLE / SOBRES)
+   ========================================================================== */
+.gifts-copy {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: var(--ink);
+  max-width: 390px;
+  margin: 0 auto 28px;
+  line-height: 1.55;
+}
+
+.bank-ledger {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: 18px 0;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.ledger-header {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.ledger-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  text-align: left;
+}
+
+.ledger-line + .ledger-line {
+  border-top: 1px dashed rgba(23, 20, 18, 0.14);
+}
+
+.ledger-key {
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  min-width: 62px;
+}
+
+.ledger-val {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex: 1;
+}
+
+.ledger-copy {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  padding: 5px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ledger-copy:hover,
+.ledger-copy.copied {
+  background-color: var(--ink);
+  color: var(--paper-light);
+}
+
+/* ==========================================================================
+   7. GALERÍA EDITORIAL
+   ========================================================================== */
+.gallery-band {
+  padding-bottom: 24px;
+}
+
+.editorial-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.eg-item {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  cursor: pointer;
+}
+
+.eg-wide {
+  grid-column: span 2;
+  aspect-ratio: 16 / 10;
+}
+
+.eg-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.6s ease;
+}
+
+.eg-item:hover img {
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   8. CONFIRMACIÓN & CIERRE FOTOGRÁFICO
+   ========================================================================== */
+.rsvp-band {
+  padding-top: 34px;
+  padding-bottom: 42px;
+}
+
+.rsvp-lead {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--ink);
+  max-width: 370px;
+  margin: 0 auto 12px;
+}
+
+.rsvp-personal {
+  font-size: 0.82rem;
+  color: var(--muted);
+  max-width: 370px;
+  margin: 0 auto 22px;
+}
+
+.rsvp-question {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
+.rsvp-phone {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.rsvp-phone a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.closing-photo-footer {
+  position: relative;
+  background-color: var(--paper);
+}
+
+.closing-media {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+}
+
+.closing-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.closing-fade-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 42%;
+  background: linear-gradient(to bottom, var(--paper) 0%, rgba(240, 232, 221, 0) 100%);
+}
+
+.closing-fade-bottom {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  background: linear-gradient(to top, rgba(20, 17, 15, 0.85) 0%, rgba(20, 17, 15, 0) 100%);
+}
+
+.closing-content {
+  position: relative;
+  margin-top: -135px;
+  padding: 0 24px 36px;
+  text-align: center;
+  color: #ffffff;
+  z-index: 2;
+}
+
+.closing-script {
+  font-family: var(--font-script);
+  font-size: 3.1rem;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.closing-date {
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  opacity: 0.9;
+  margin-bottom: 18px;
+}
+
+.closing-credits {
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.closing-credits a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   MODALES (LIGHTBOX Y RSVP)
+   ========================================================================== */
+.lightbox-modal,
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 13, 11, 0.86);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox-modal.active,
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 86vh;
+}
+
+.lightbox-close,
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close {
+  color: #ffffff;
+}
+
+.modal-content {
+  position: relative;
+  background: var(--paper-light);
+  border: 1px solid var(--hairline);
+  padding: 34px 26px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-close {
+  color: var(--muted);
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.modal-subtitle {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.modal-form label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.modal-form input,
+.modal-form select {
+  padding: 11px 12px;
+  border: 1px solid var(--hairline);
+  background: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--ink);
+  margin-bottom: 14px;
+  outline: none;
+}
+
+.modal-form input:focus,
+.modal-form select:focus {
+  border-color: var(--ink);
+}
+
+@media (max-width: 400px) {
+  .name-line {
+    font-size: 1.28rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hero-date-col {
+    padding-left: 14px;
+    min-width: 68px;
+  }
+
+  .names-columns {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ledger-val {
+    font-size: 0.92rem;
+  }
+}
+

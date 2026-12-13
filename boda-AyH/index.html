@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Nuestra Boda — Anahí Serna &amp; Heriberto Pereira</title>
+
+  <!-- Open Graph para vista previa en WhatsApp, Facebook e Instagram -->
+  <meta property="og:title" content="Nuestra Boda — Anahí &amp; Heriberto">
+  <meta property="og:description"
+    content="Con la bendición de Dios y de nuestros padres, te invitamos a celebrar nuestra boda el sábado 23 de enero de 2027. ¡Confirma tu asistencia!">
+  <meta property="og:image" content="img/hero.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Editorial de boda (Cinzel, Cormorant Garamond, Great Vibes, Montserrat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =======================================================================
+       PANTALLA DE BIENVENIDA: SOBRE 3D VINO TERCIOPELO & SELLO DORADO A&H
+       ======================================================================= -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <div class="envelope-wrapper" id="envelopeWrapper">
+
+      <div class="envelope">
+        <div class="envelope-flap" id="envelopeFlap"></div>
+        <div class="envelope-pocket"></div>
+
+        <!-- Sello de lacre dorado A&H original -->
+        <div class="envelope-seal" id="envelopeSeal">
+          <img src="img/seal-ah.png" alt="Sello A&amp;H">
+        </div>
+
+        <!-- Tarjeta interior -->
+        <div class="envelope-letter" id="envelopeLetter">
+          <p class="letter-top">Nuestra Boda</p>
+          <h2 class="letter-title">Anahí &amp; Heriberto</h2>
+          <div class="letter-line"></div>
+          <p class="letter-date">23 · ENERO · 2027</p>
+        </div>
+      </div>
+
+      <div class="envelope-action-bar">
+        <p class="envelope-hint">Toca el sello para abrir tu invitación</p>
+        <button class="open-invitation-btn" id="openInvitationBtn" type="button">
+          Abrir Invitación
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Destellos dorados flotantes -->
+  <div class="petals-container" aria-hidden="true"></div>
+
+  <div class="main-wrapper">
+    <!-- Ornamentos finos en esquinas -->
+    <div class="corner-ornament top-left" aria-hidden="true"></div>
+    <div class="corner-ornament top-right" aria-hidden="true"></div>
+    <div class="corner-ornament bottom-left" aria-hidden="true"></div>
+    <div class="corner-ornament bottom-right" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         1. PORTADA EDITORIAL (HERO)
+         ===================================================================== -->
+    <section class="hero reveal">
+      <div class="hero-monogram">
+        <span>A</span>
+        <span class="monogram-amp">&amp;</span>
+        <span>H</span>
+      </div>
+
+      <p class="hero-kicker">¡Nos Casamos!</p>
+
+      <h1 class="hero-names">
+        Anahí <span class="hero-and">&amp;</span> Heriberto
+      </h1>
+      <p class="hero-surnames">Serna · Pereira</p>
+
+      <div class="hero-date-ribbon">
+        <span>Sábado</span>
+        <span class="ribbon-dot">·</span>
+        <span>23 de Enero</span>
+        <span class="ribbon-dot">·</span>
+        <span>2027</span>
+      </div>
+
+      <!-- Marco arqueado editorial -->
+      <div class="hero-photo-frame">
+        <div class="hero-photo-inner">
+          <img src="img/hero.jpg" alt="Anahí Serna y Heriberto Pereira en campo de girasoles" loading="eager">
+        </div>
+        <div class="hero-photo-badge">El Gran Día</div>
+      </div>
+
+      <p class="hero-quote">
+        “Dos corazones, una promesa y toda una vida por delante.”
+      </p>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+        <span></span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. REGALO DE DIOS: BENDICIÓN DE PADRES Y PADRINOS
+         ===================================================================== -->
+    <section class="family-section reveal">
+      <div class="family-card">
+        <img src="img/lily-1.png" alt="" class="lily-accent lily-top-right" aria-hidden="true">
+        <img src="img/lily-2.png" alt="" class="lily-accent lily-bottom-left" aria-hidden="true">
+
+        <p class="section-eyebrow">¿Nos acompañas a decir sí?</p>
+        <h2 class="section-script-title">Con la bendición de Dios</h2>
+        <p class="family-intro">y el amor de nuestros padres y padrinos</p>
+
+        <div class="parents-grid">
+          <div class="family-block">
+            <span class="family-role">Padres de la Novia</span>
+            <p class="family-names">
+              Roberto Serna<br>
+              <span class="family-amp">&amp;</span><br>
+              Susana Torres
+            </p>
+          </div>
+
+          <div class="family-block">
+            <span class="family-role">Padres del Novio</span>
+            <p class="family-names">
+              Juan Pereira<br>
+              <span class="family-amp">&amp;</span><br>
+              Adela Márquez
+            </p>
+          </div>
+        </div>
+
+        <div class="gold-hairline"></div>
+
+        <div class="family-block godparents-block">
+          <span class="family-role">Padrinos de Velación</span>
+          <p class="family-names">
+            Jorge Armendáriz<br>
+            <span class="family-amp">&amp;</span><br>
+            Karen Pérez
+          </p>
+        </div>
+
+        <p class="family-closing">
+          Los esperamos para celebrar el inicio de nuestra aventura juntos.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SAVE THE DATE + CALENDARIO ENERO 2027 + CUENTA REGRESIVA
+         ===================================================================== -->
+    <section class="savethedate-section reveal">
+      <div class="section-heading">
+        <span class="section-kicker">Save the Date</span>
+        <h2>Faltan solo</h2>
+      </div>
+
+      <!-- Banner fotográfico al atardecer -->
+      <div class="sunset-banner">
+        <img src="img/banner-sunset.jpg" alt="Anahí y Heriberto al atardecer en campo de girasoles" loading="lazy">
+        <div class="sunset-overlay">
+          <span class="sunset-date-label">23 · 01 · 2027</span>
+        </div>
+      </div>
+
+      <!-- Calendario editorial de Enero 2027 (estilo ejemplo #4) -->
+      <div class="calendar-card reveal">
+        <div class="calendar-header">
+          <span class="calendar-month">Enero</span>
+          <span class="calendar-year">2027</span>
+        </div>
+        <div class="calendar-weekdays">
+          <span>Lun</span>
+          <span>Mar</span>
+          <span>Mié</span>
+          <span>Jue</span>
+          <span>Vie</span>
+          <span>Sáb</span>
+          <span>Dom</span>
+        </div>
+        <div class="calendar-days">
+          <span class="empty"></span>
+          <span class="empty"></span>
+          <span class="empty"></span>
+          <span class="empty"></span>
+          <span>1</span>
+          <span>2</span>
+          <span>3</span>
+
+          <span>4</span>
+          <span>5</span>
+          <span>6</span>
+          <span>7</span>
+          <span>8</span>
+          <span>9</span>
+          <span>10</span>
+
+          <span>11</span>
+          <span>12</span>
+          <span>13</span>
+          <span>14</span>
+          <span>15</span>
+          <span>16</span>
+          <span>17</span>
+
+          <span>18</span>
+          <span>19</span>
+          <span>20</span>
+          <span>21</span>
+          <span>22</span>
+          <span class="wedding-day" aria-label="23 de enero de 2027, día de la boda">
+            <strong>23</strong>
+          </span>
+          <span>24</span>
+
+          <span>25</span>
+          <span>26</span>
+          <span>27</span>
+          <span>28</span>
+          <span>29</span>
+          <span>30</span>
+          <span>31</span>
+        </div>
+      </div>
+
+      <!-- Cuenta regresiva en vivo -->
+      <div class="countdown-grid">
+        <div class="timer-box">
+          <div class="timer-value" id="timer-days">00</div>
+          <div class="timer-label">Días</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-value" id="timer-hours">00</div>
+          <div class="timer-label">Horas</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-value" id="timer-minutes">00</div>
+          <div class="timer-label">Min</div>
+        </div>
+        <div class="timer-box">
+          <div class="timer-value" id="timer-seconds">00</div>
+          <div class="timer-label">Seg</div>
+        </div>
+      </div>
+
+      <div class="calendar-cta">
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+Anah%C3%AD+%26+Heriberto&dates=20270124T000000Z/20270124T080000Z&details=Ceremonia+Religiosa+6:00+p.m.+en+Parroquia+de+Nuestra+Se%C3%B1ora+del+Refugio.+Recepci%C3%B3n+9:00+p.m.+en+Sal%C3%B3n+de+Usos+M%C3%BAltiples+La+Cruz.&location=Parroquia+de+Nuestra+Se%C3%B1ora+del+Refugio"
+          target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Agendar en Google Calendar
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. EL DÍA DEL EVENTO (CEREMONIA Y RECEPCIÓN)
+         ===================================================================== -->
+    <section class="events-section reveal">
+      <div class="section-heading">
+        <span class="section-kicker">Acompáñanos</span>
+        <h2>El Día del Evento</h2>
+      </div>
+
+      <div class="events-timeline">
+        <!-- Ceremonia Religiosa -->
+        <article class="event-card reveal">
+          <div class="event-icon-wrap" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 2v20M17 6H7M4 13h16M6 22h12"></path>
+            </svg>
+          </div>
+          <span class="event-badge">Ceremonia Religiosa</span>
+          <p class="event-time">6:00 p.m.</p>
+          <h3 class="event-place">Parroquia de Nuestra Señora del Refugio</h3>
+          <a href="https://maps.app.goo.gl/FW7STFiYL9KG8oTR9?g_st=ic" target="_blank" rel="noopener noreferrer"
+            class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Ver Ubicación
+          </a>
+        </article>
+
+        <!-- Recepción -->
+        <article class="event-card reveal">
+          <div class="event-icon-wrap" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M8 22h8M12 11v11M18 3l-6 8-6-8h12z"></path>
+            </svg>
+          </div>
+          <span class="event-badge">Recepción</span>
+          <p class="event-time">9:00 p.m.</p>
+          <h3 class="event-place">Salón de Usos Múltiples La Cruz</h3>
+          <a href="https://maps.app.goo.gl/oU5F4p3X6Tn7DFu2A?g_st=ic" target="_blank" rel="noopener noreferrer"
+            class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Ver Ubicación
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CÓDIGO DE VESTIMENTA & COLORES RESERVADOS
+         ===================================================================== -->
+    <section class="dresscode-section reveal">
+      <div class="dresscode-card">
+        <span class="section-kicker">Dress Code</span>
+        <h2 class="dresscode-title">Código de Vestimenta</h2>
+
+        <div class="dresscode-roles">
+          <div class="dress-role-pill">
+            <span class="role-label">Hombres</span>
+            <span class="role-value">Formal · Vaquero</span>
+          </div>
+          <div class="dress-role-pill">
+            <span class="role-label">Mujeres</span>
+            <span class="role-value">Formal</span>
+          </div>
+        </div>
+
+        <div class="dresscode-illustration">
+          <img src="img/dresscode.png" alt="Ilustración de vestimenta Formal Vaquero para hombres y Formal para mujeres"
+            loading="lazy">
+        </div>
+
+        <div class="gold-hairline"></div>
+
+        <p class="reserved-title">Por favor, evita estos colores:</p>
+        <p class="reserved-subtitle">
+          Tonos blancos, crema y beige quedan reservados para la novia, y los tonos vino o rojo para la celebración.
+        </p>
+
+        <div class="colors-swatches" role="list" aria-label="Colores a evitar">
+          <div class="swatch-item" role="listitem">
+            <span class="swatch-circle" style="background-color: rgb(145, 3, 35);"></span>
+            <span class="swatch-label">Vino</span>
+          </div>
+          <div class="swatch-item" role="listitem">
+            <span class="swatch-circle" style="background-color: rgb(206, 32, 41);"></span>
+            <span class="swatch-label">Carmesí</span>
+          </div>
+          <div class="swatch-item" role="listitem">
+            <span class="swatch-circle" style="background-color: rgb(95, 28, 57);"></span>
+            <span class="swatch-label">Guinda</span>
+          </div>
+          <div class="swatch-item" role="listitem">
+            <span class="swatch-circle" style="background-color: rgb(255, 1, 0);"></span>
+            <span class="swatch-label">Rojo</span>
+          </div>
+          <div class="swatch-item" role="listitem">
+            <span class="swatch-circle" style="background-color: rgb(247, 236, 234);"></span>
+            <span class="swatch-label">Blanco</span>
+          </div>
+          <div class="swatch-item" role="listitem">
+            <span class="swatch-circle" style="background-color: rgb(217, 234, 242);"></span>
+            <span class="swatch-label">Hielo</span>
+          </div>
+          <div class="swatch-item" role="listitem">
+            <span class="swatch-circle" style="background-color: rgb(213, 212, 194);"></span>
+            <span class="swatch-label">Beige</span>
+          </div>
+          <div class="swatch-item" role="listitem">
+            <span class="swatch-circle" style="background-color: rgb(242, 228, 191);"></span>
+            <span class="swatch-label">Crema</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SUGERENCIA DE REGALO (LLUVIA DE SOBRES & TRANSFERENCIA)
+         ===================================================================== -->
+    <section class="gifts-section reveal">
+      <div class="gifts-card">
+        <div class="gift-icon-wrap" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <path d="M2 7l10 6 10-6"></path>
+          </svg>
+        </div>
+
+        <span class="section-kicker">Detalle con Cariño</span>
+        <h2 class="gifts-title">Sugerencia de Regalo</h2>
+
+        <p class="gifts-intro">
+          Su presencia en nuestra boda es el regalo más valioso. No contamos con mesa de regalos, pero cualquier detalle
+          que deseen obsequiarnos será recibido con mucho cariño.
+        </p>
+
+        <div class="gift-options-grid">
+          <div class="gift-option-box">
+            <span class="gift-option-tag">El día del evento</span>
+            <h3>Lluvia de Sobres</h3>
+            <p>Habrá un buzón especial disponible en la recepción.</p>
+          </div>
+
+          <div class="gift-option-box gift-bank-box">
+            <span class="gift-option-tag">Regalo Digital · BanCoppel</span>
+            <div class="bank-row">
+              <div>
+                <span class="bank-label">CLABE</span>
+                <strong class="bank-value" id="clabeValue">137155210169440656</strong>
+              </div>
+              <button type="button" class="copy-btn" data-copy="137155210169440656">Copiar</button>
+            </div>
+            <div class="bank-row">
+              <div>
+                <span class="bank-label">Tarjeta</span>
+                <strong class="bank-value" id="cardValue">4169 1611 2288 0452</strong>
+              </div>
+              <button type="button" class="copy-btn" data-copy="4169161122880452">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. GALERÍA DE FOTOS DE LA SESIÓN
+         ===================================================================== -->
+    <section class="gallery-section reveal">
+      <div class="section-heading">
+        <span class="section-kicker">Nuestra Historia en Fotos</span>
+        <h2>Galería</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="img/gallery-1.jpg" alt="Anahí y Heriberto sonriendo entre girasoles" loading="lazy">
+          <span class="gallery-zoom">Ver foto</span>
+        </div>
+        <div class="gallery-item">
+          <img src="img/gallery-3.jpg" alt="Anahí y Heriberto junto a un caballo blanco" loading="lazy">
+          <span class="gallery-zoom">Ver foto</span>
+        </div>
+        <div class="gallery-item gallery-item-wide">
+          <img src="img/gallery-2.jpg" alt="Anahí y Heriberto a contraluz al atardecer" loading="lazy">
+          <span class="gallery-zoom">Ver foto</span>
+        </div>
+        <div class="gallery-item">
+          <img src="img/gallery-4.jpg" alt="Anahí y Heriberto con estilo vaquero" loading="lazy">
+          <span class="gallery-zoom">Ver foto</span>
+        </div>
+        <div class="gallery-item">
+          <img src="img/gallery-5.jpg" alt="Anahí y Heriberto con su perrito entre girasoles" loading="lazy">
+          <span class="gallery-zoom">Ver foto</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. CONFIRMACIÓN DE ASISTENCIA (RSVP WHATSAPP)
+         ===================================================================== -->
+    <section class="rsvp-section reveal">
+      <div class="rsvp-card">
+        <div class="rsvp-seal-mini">
+          <img src="img/seal-ah.png" alt="Monograma A&amp;H" loading="lazy">
+        </div>
+
+        <span class="section-kicker">Confirma tu Lugar</span>
+        <h2>Confirmar Asistencia</h2>
+
+        <p class="rsvp-note">
+          Queremos celebrar este día tan especial rodeados únicamente de nuestros familiares y amigos más cercanos; por
+          favor contempla esta invitación como <strong>personal e intransferible</strong>.
+        </p>
+
+        <button id="openModalBtn" class="btn-primary btn-whatsapp" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+          </svg>
+          Confirmar por WhatsApp
+        </button>
+
+        <p class="rsvp-direct-link">
+          WhatsApp directo:
+          <a href="https://wa.me/526481007857" target="_blank" rel="noopener noreferrer">+52 648 100 7857</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer>
+      <p class="footer-script">¡Te esperamos!</p>
+      <p class="footer-names">Anahí &amp; Heriberto · 23 · 01 · 2027</p>
+      <p class="footer-credits">
+        Fotografía y Diseño Web por
+        <a href="https://instagram.com/alejandrotorresfotografia" target="_blank" rel="noopener noreferrer">
+          Alejandro Torres Fotografía
+        </a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- MODAL LIGHTBOX -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar foto">&times;</button>
+    <img src="" alt="Fotografía de Anahí y Heriberto ampliada" class="lightbox-img" id="lightboxImg">
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN WHATSAPP -->
+  <div class="modal" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModalBtn" aria-label="Cerrar ventana">&times;</button>
+      <h3 class="modal-title" id="modalTitle">Confirmar Asistencia</h3>
+      <p class="modal-subtitle">
+        Completa tus datos para enviar tu confirmación por WhatsApp a <strong>Anahí y Heriberto</strong>:
+      </p>
+
+      <form class="modal-form" id="rsvpForm">
+        <label for="guestName">Nombre completo:</label>
+        <input type="text" id="guestName" placeholder="Ej. Familia Rodríguez / Andrea Carrasco" required>
+
+        <label for="guestAttendance">¿Podrás acompañarnos?</label>
+        <select id="guestAttendance">
+          <option value="Sí, asistiré">¡Sí, con mucha alegría asistiré!</option>
+          <option value="No podré asistir">Lamentablemente no podré asistir</option>
+        </select>
+
+        <label for="guestCount">Número de asistentes:</label>
+        <select id="guestCount">
+          <option value="1 persona">1 persona</option>
+          <option value="2 personas" selected>2 personas</option>
+          <option value="3 personas">3 personas</option>
+          <option value="4 personas">4 personas</option>
+          <option value="5 personas">5 personas</option>
+        </select>
+
+        <label for="guestNote">Mensaje para los novios (opcional):</label>
+        <input type="text" id="guestNote" placeholder="¡Muchas felicidades Anahí y Heriberto!">
+
+        <button type="submit" class="btn-primary btn-whatsapp btn-submit">
+          Enviar Confirmación por WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
+
